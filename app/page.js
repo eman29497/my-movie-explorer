@@ -6,7 +6,7 @@ export default function App(){
   const [movie,setMovie] = useState([]);
   const [query,setQuery] = useState('');
   useEffect(()=>{
-    fetch('https://api.themoviedb.org/3/trending/movie/day?api_key={process.env.NEXT_PUBLIC_TMDB_API_KEY}')
+    fetch(`https://api.themoviedb.org/3/trending/movie/day?api_key=${process.env.NEXT_PUBLIC_TMDB_API_KEY}`)
     .then(res => res.json())
     .then(data =>setMovie(data.results));
   },[]);
@@ -30,11 +30,11 @@ export default function App(){
   </button>
 </div>
 <div style={{display:'flex',flexWrap:'wrap',gap:'20px',justifyContent:'center'}}>
-      {movie.map((movie)=>(
+      {movie?.map((movie)=>(
         <div key={movie.id}style={{border:'1px solid #ccc',margin:'10px',padding:'10px'}}>
         <h1>{movie.title}</h1>
-        <img src={`https://image.tmdb.org/t/p/w200${movie.poster_path}`}
-        alt="movie.title"
+        <img src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
+        alt={movie.title}
         />
         <p>Rating:{movie.vote_average}</p>
         </div>
