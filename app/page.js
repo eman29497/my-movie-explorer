@@ -6,12 +6,12 @@ export default function App(){
   const [movie,setMovie] = useState([]);
   const [query,setQuery] = useState('');
   useEffect(()=>{
-    fetch('https://api.themoviedb.org/3/trending/movie/day?api_key=fc25a46c1ffbb42b1f4b59a421b0120c')
+    fetch('https://api.themoviedb.org/3/trending/movie/day?api_key={process.env.NEXT_PUBLIC_TMDB_API_KEY}')
     .then(res => res.json())
     .then(data =>setMovie(data.results));
   },[]);
  const searchMovie = async () => {
-  const res = await fetch(`https://api.themoviedb.org/3/search/movie?api_key=fc25a46c1ffbb42b1f4b59a421b0120c&query=${query}`);
+  const res = await fetch(`https://api.themoviedb.org/3/search/movie?api_key={process.env.NEXT_PUBLIC_TMDB_API_KEY}${query}`);
   const data = await res.json();
   setMovie(data.results);
 };
